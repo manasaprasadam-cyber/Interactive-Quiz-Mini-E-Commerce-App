@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive mini e-commerce shop with a working shopping cart.">
+  <title>Forma — Everyday Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Forma home"><span class="brand-symbol">f.</span> forma</a>
+    <nav aria-label="Main navigation"><a class="nav-link active" href="#shop">Shop</a><a class="nav-link" href="#about">Our idea</a></nav>
+    <a class="cart-pill" href="#cart" aria-label="View shopping cart">Bag <span id="header-cart-count">0</span> <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT · VOL. 01</p>
+        <h1>Good things.<br><em>Better days.</em></h1>
+        <p class="hero-description">Thoughtful little essentials for your desk, your space, and everything in between.</p>
+        <a class="hero-link" href="#shop">Explore the collection <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Decorative product collection illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="art-card art-card-back"><span>OBJECTS<br>FOR LIVING</span><b>01</b></div>
+        <div class="art-card art-card-front"><div class="art-bottle"></div><div class="art-book"></div><div class="art-cup"></div><span>MADE FOR<br>YOUR EVERYDAY</span></div>
+        <div class="art-sticker">LESS, BUT<br>LOVELIER.</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-top">
+        <div><p class="eyebrow">CURATED FOR YOU</p><h2>The collection<span>.</span></h2></div>
+        <p class="section-note">Small details. Big everyday energy.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-list" aria-label="Filter products">
+          <button class="filter-btn active" data-category="All" type="button">All items</button>
+          <button class="filter-btn" data-category="Desk" type="button">Desk</button>
+          <button class="filter-btn" data-category="Home" type="button">Home</button>
+          <button class="filter-btn" data-category="Carry" type="button">Carry</button>
+        </div>
+        <span id="product-count" class="product-count">8 OBJECTS</span>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-heading"><div><p class="eyebrow">YOUR PICKS</p><h2>Your bag<span>.</span></h2></div><span id="cart-item-label" class="cart-item-label">0 ITEMS</span></div>
+      <div class="cart-layout">
+        <div id="cart-items" class="cart-items"></div>
+        <aside class="summary-card">
+          <p class="summary-title">Order summary</p>
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div class="summary-row"><span>Delivery</span><strong id="delivery">₹0</strong></div>
+          <div class="delivery-hint" id="delivery-hint">Add items to see your delivery details.</div>
+          <div class="summary-total"><span>Total</span><strong id="grand-total">₹0</strong></div>
+          <button id="checkout-button" class="checkout-button" type="button" disabled>Preview checkout <span>↗</span></button>
+          <p class="demo-note">Demo checkout · No payment is collected.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about"><span class="about-mark">f.</span><p>Useful things, chosen with care.<br><strong>That’s the Forma way.</strong></p><span class="about-end">EST. 2026</span></section>
+  </main>
+
+  <footer><span>© 2026 FORMA GOODS</span><span>MADE FOR EVERYDAY LIVING</span></footer>
+
+  <dialog id="checkout-dialog" class="checkout-dialog">
+    <button id="close-dialog" class="dialog-close" type="button" aria-label="Close checkout preview">×</button>
+    <p class="eyebrow">LOOKING GOOD</p>
+    <h2>Order preview<span>.</span></h2>
+    <p class="dialog-intro">Here’s a quick look at your bag. This is a demo only — no payment or order will be placed.</p>
+    <div id="dialog-items" class="dialog-items"></div>
+    <div class="dialog-total"><span>Estimated total</span><strong id="dialog-total">₹0</strong></div>
+    <button id="continue-shopping" class="checkout-button" type="button">Back to the shop <span>↗</span></button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
